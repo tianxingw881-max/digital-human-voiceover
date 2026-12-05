@@ -1,15 +1,24 @@
 ---
 name: digital-human-voiceover
-description: 用 Fish Audio 的已授权克隆音和飞影数字人，把文案或现成音频制作成口播视频。在当前聊天已约定此流程时，用户仅发送待制作内容也适用；不用于其他视频平台。
+description: 把文案或录音做成数字人口播 MP4。当用户说“用我的数字人读这段稿子”或“让数字人对口型”时使用。文案由 Fish Audio 克隆音配音，录音保留原声，两种输入都由飞影合成视频。已约定此流程的聊天也可直接接收待制作内容。
 ---
 
 # 数字人口播工作流
 
-这套流程使用 Fish Audio 已有克隆音生成配音，再用飞影数字人合成视频。默认从技能目录的 `config.local.json` 读取 `project_dir`；没有该文件时，使用当前目录中包含 `.feiying-assets.json` 的项目。项目目录的 `.feiying-assets.json` 记录数字人和声音模型 ID，二者属于不同服务，不能互换。配置样例见 `config.example.json` 和 `project-assets.example.json`。飞影 MCP 地址是 `https://hifly.cc/mcp`，服务名通常为 `feiying`。
+按输入选择制作路径，最终交付可播放的本地 MP4。
+
+| 用户提供 | 处理方式 |
+| --- | --- |
+| 一段文案 | 用选定的 Fish Audio 音色朗读原文，再把配音交给飞影数字人。 |
+| 一段录音 | 把原音频交给飞影数字人，保留说话人的声音和停顿。 |
+
+## 定位项目
+
+默认从技能目录的 `config.local.json` 读取 `project_dir`；没有该文件时，使用当前目录中包含 `.feiying-assets.json` 的项目。项目目录的 `.feiying-assets.json` 记录数字人和声音模型 ID，二者属于不同服务，不能互换。配置样例见 `config.example.json` 和 `project-assets.example.json`。飞影 MCP 地址是 `https://hifly.cc/mcp`，服务名通常为 `feiying`。
 
 ## 开始前
 
-读取项目的 `.feiying-assets.json`，用飞影 `list_avatars` 的自有素材筛选确认数字人仍可用。选择项目中的 `fish_voice.py`，若没有则用技能自带的 `scripts/fish_voice.py`，传入 `--id` 指定声音模型，运行 `status` 确认其为 `trained`。已保存的资产失效时重新查询并请用户选择，不擅自换成公版人物或声音。Fish Audio 密钥从本机环境变量 `FISH_API_KEY` 或脚本旁的 `.env` 读取；飞影 OAuth 由 MCP 客户端管理。不得索要、输出或复制凭证。
+读取项目的 `.feiying-assets.json`，用飞影 `list_avatars` 的自有素材筛选确认数字人仍可用。仅文案配音需要检查 Fish Audio。选择项目中的 `fish_voice.py`，若没有则用技能自带的 `scripts/fish_voice.py`，传入 `--id` 指定声音模型，运行 `status` 确认其为 `trained`。已保存的资产失效时重新查询并请用户选择，不擅自换成公版人物或声音。Fish Audio 密钥从本机环境变量 `FISH_API_KEY` 或脚本旁的 `.env` 读取；飞影 OAuth 由 MCP 客户端管理。不得索要、输出或复制凭证。
 
 ## 制作
 

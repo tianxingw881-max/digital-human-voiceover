@@ -1,2 +1,4 @@
 interface:
   display_name: "数字人口播工作流"
+  short_description: "把文案或录音交给飞影数字人，使用克隆音或原声生成口播视频"
+  default_prompt: "用 $digital-human-voiceover 把我提供的文案或录音做成一条数字人口播视频。"
