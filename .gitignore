@@ -1,0 +1,10 @@
+config.local.json
+.env
+.voice.json
+.feiying-assets.json
+*.mp3
+*.wav
+*.m4a
+*.mp4
+成片/
+配音/

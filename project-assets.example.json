@@ -1,0 +1,12 @@
+{
+  "avatar": {
+    "provider": "feiying",
+    "id": "YOUR_OWN_FEIYING_AVATAR_ID",
+    "title": "我的数字人"
+  },
+  "voice": {
+    "provider": "fish_audio",
+    "id": "YOUR_OWN_FISH_AUDIO_MODEL_ID",
+    "title": "我的克隆音"
+  }
+}
